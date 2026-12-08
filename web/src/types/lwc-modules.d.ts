@@ -23,3 +23,14 @@ declare module 'c/steampunkResumeData' {
     SteampunkFooterLink,
   } from '../modules/c/steampunkResumeData/steampunkResumeData';
 }
+
+declare module 'c/caseManagementResumeData' {
+  const caseManagementResumeData: import('../modules/c/caseManagementResumeData/caseManagementResumeData').CaseManagementResumeData;
+  export default caseManagementResumeData;
+  export type {
+    CaseManagementResumeData,
+    CaseManagementSkill,
+    CaseManagementEvent,
+    CaseManagementFooterLink,
+  } from '../modules/c/caseManagementResumeData/caseManagementResumeData';
+}

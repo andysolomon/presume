@@ -38,16 +38,17 @@ Other scripts:
 
 ### Tailored routes
 
-Besides `/`, the site serves tailored views at `/government-experience`, `/kapitus`, and `/steampunk`. Each is an LWC under `web/src/modules/c/` that reuses the generated resume data with its own framing.
+Besides `/`, the site serves tailored views at `/government-experience`, `/kapitus`, `/steampunk`, and `/case-management`. Each is an LWC under `web/src/modules/c/` with its own framing. `/steampunk` and `/case-management` keep a private data module so names that must not appear on that route stay out of its bundle.
 
-The `/steampunk` PDF is printed from the page itself rather than from LaTeX, so it always matches what the route renders — including changes that reach the page through the shared resume data from `main.tex`. Both `npm run build` and `npm run ship` do this for you; it writes to `web/src/assets/` and, when a build output is present, into `web/site/assets/` so a deploy can't serve a stale copy.
+The `/steampunk` and `/case-management` PDFs are printed from the page itself rather than from LaTeX, so each download matches what that route renders. Both `npm run build` and `npm run ship` do this for you; each script writes to `web/src/assets/` and, when a build output is present, into `web/site/assets/` so a deploy can't serve a stale copy.
 
 To run it alone:
 
 ```bash
 npm install            # installs Playwright (root devDependency)
 npm run web:build      # site/ must exist first
-npm run pdf:steampunk  # writes andrewsolomon-steampunk{,-light}.pdf
+npm run pdf:steampunk         # writes andrewsolomon-steampunk{,-light}.pdf
+npm run pdf:case-management  # writes andrewsolomon-case-management{,-light}.pdf
 ```
 
 It needs Chromium. Without it the step warns and skips rather than failing the build, so commit the regenerated PDFs whenever the page changes.
