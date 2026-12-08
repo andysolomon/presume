@@ -26,6 +26,9 @@ const REQUIRED_ARTIFACTS = [
   'web/site/steampunk/index.html',
   'web/site/assets/andrewsolomon-steampunk.pdf',
   'web/site/assets/andrewsolomon-steampunk-light.pdf',
+  'web/site/case-management/index.html',
+  'web/site/assets/andrewsolomon-case-management.pdf',
+  'web/site/assets/andrewsolomon-case-management-light.pdf',
   'web/src/modules/c/resumeData/resumeData.ts',
 ];
 
@@ -89,6 +92,7 @@ function main() {
   // matches what the route renders — including changes that reach it through
   // the shared resume data. Warns and skips if Chromium isn't available.
   step('print Steampunk PDF from built page', () => run('npm run pdf:steampunk'));
+  step('print case-management PDF from built page', () => run('npm run pdf:case-management'));
   step('typecheck website', () => run('npm run web:typecheck'));
   step('verify artifacts', verifyArtifacts);
 

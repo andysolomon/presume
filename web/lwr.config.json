@@ -51,6 +51,16 @@
         "title": "Andrew Solomon — Principal Salesforce Engineer",
         "description": "Resume prepared for Steampunk — federal Salesforce delivery (VA PSIP, VBA QMS), secure Apex and LWC architecture, Experience Cloud, and 2GP package engineering via Arcnology."
       }
+    },
+    {
+      "id": "case-management",
+      "path": "/case-management",
+      "rootComponent": "c/caseManagementResume",
+      "layoutTemplate": "$rootDir/src/layouts/main.html",
+      "properties": {
+        "title": "Andrew Solomon — Senior Salesforce Developer, Case Management",
+        "description": "Resume tailored for a Senior Salesforce Developer case management role: VA PSIP case management, Experience Cloud, queue-based assignment, Flows, Apex, and test architecture."
+      }
     }
   ]
 }
