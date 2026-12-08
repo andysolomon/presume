@@ -15,7 +15,7 @@
     onthemetoggle={handleThemeToggle}
   ></c-top-controls>
 
-  <main class="resume" aria-label="Andrew Solomon — Case Management Resume">
+  <main class="resume" aria-label="Andrew Solomon, case management resume">
     <header class="title-block">
       <h1 class="title-line">
         <template lwc:if={hasNameLink}>
@@ -50,7 +50,7 @@
     </section>
 
     <section class="block">
-      <h2 class="section-header">Technical Skills</h2>
+      <h2 class="section-header">Technical skills</h2>
       <ul class="skills">
         <template for:each={skills} for:item="s">
           <li key={s.key}><span class="skill-label">{s.label}</span> {s.value}</li>
