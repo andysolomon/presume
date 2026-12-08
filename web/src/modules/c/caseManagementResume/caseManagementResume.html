@@ -41,15 +41,6 @@
     </section>
 
     <section class="block">
-      <h2 class="section-header">Highlights</h2>
-      <ul class="bullets bullets-compact">
-        <template for:each={highlights} for:item="item">
-          <li key={item.key}>{item.text}</li>
-        </template>
-      </ul>
-    </section>
-
-    <section class="block">
       <h2 class="section-header">Technical skills</h2>
       <ul class="skills">
         <template for:each={skills} for:item="s">
@@ -73,12 +64,14 @@
             </h3>
             <time class="event-date">{e.date}</time>
           </header>
-          <hr class="hairline" />
-          <ul class="bullets">
-            <template for:each={e.bullets} for:item="b">
-              <li key={b.key}>{b.text}</li>
-            </template>
-          </ul>
+          <template lwc:if={e.hasBullets}>
+            <hr class="hairline" />
+            <ul class="bullets">
+              <template for:each={e.bullets} for:item="b">
+                <li key={b.key}>{b.text}</li>
+              </template>
+            </ul>
+          </template>
           <template lwc:if={e.hasEngagements}>
             <template for:each={e.engagements} for:item="g">
               <section key={g.key} class="engagement" aria-label={g.label}>

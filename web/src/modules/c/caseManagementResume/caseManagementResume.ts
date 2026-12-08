@@ -14,13 +14,6 @@ const CASE_MANAGEMENT_SUBTITLE =
 const CASE_MANAGEMENT_SUMMARY =
   'Andrew Solomon is a Senior Salesforce Developer with 15+ years of software development and 20+ full end-to-end Salesforce implementations for Fortune 500 companies and federal agencies, including the Department of Veterans Affairs. He designed and delivered a Salesforce case management system for the Personnel Security & Investigations Program, with an Experience Cloud portal for 10,000+ applicants and queue-based sharing and case assignment for 500+ investigators. He built Lightning Web Components and Apex for YAPortal, the Yoga Alliance Experience Cloud member portal, for credential applications, checkout, and billing. At VBA QMS he set criteria for choosing Flow or Apex, resolved automation conflicts with the Salesforce order of execution, and used fflib, before-save Flows, and least-privilege tests. His Apex work includes trigger frameworks, sharing models, CRUD and FLS enforcement, and persona-based testing. He holds Salesforce Platform Developer I and an active national security clearance.';
 
-const CASE_MANAGEMENT_HIGHLIGHTS = [
-  'Designed and delivered a Salesforce case management system for the Personnel Security & Investigations Program. Built an Experience Cloud portal for 10,000+ applicants, queue-based sharing and case assignment for 500+ investigators, and Apex SSO and JIT provisioning. Hardened document access with Security.stripInaccessible(), CRUD and FLS checks, and persona-based testing.',
-  'Built Lightning Web Components and Apex for YAPortal, the Yoga Alliance Experience Cloud member portal, for credential applications, checkout, and billing. That work is 16 merged PRs, 8 new LWCs, 4 new Apex controllers, and 7 Apex test classes with about 94 test methods.',
-  'At VBA QMS, set criteria for choosing Flow or Apex and applied the Salesforce order of execution. Converted Workflow Rules to before-save Flows. Refactored 15+ test classes to least-privilege, persona-based testing, and implemented fflib Selector, Domain, and Service patterns.',
-  'Applied sharing enforcement, least-privilege users, and persona-based tests in Apex. Holds Salesforce Platform Developer I and an active national security clearance.',
-];
-
 type RenderedSkill = { key: string; label: string; value: string };
 
 type RenderedEngagement = {
@@ -44,12 +37,12 @@ type RenderedEvent = {
   companyHref: string;
   hasCompanyLink: boolean;
   bullets: { key: string; text: string }[];
+  hasBullets: boolean;
   engagements: RenderedEngagement[];
   hasEngagements: boolean;
 };
 
 type RenderedFooter = { key: string; label: string; href: string };
-type RenderedHighlight = { key: string; text: string };
 
 type SourceEvent = (typeof caseManagementResumeData.experience)[number];
 
@@ -81,13 +74,6 @@ export default class CaseManagementResume extends LightningElement {
 
   get summary(): string {
     return CASE_MANAGEMENT_SUMMARY;
-  }
-
-  get highlights(): RenderedHighlight[] {
-    return CASE_MANAGEMENT_HIGHLIGHTS.map((text, index) => ({
-      key: `highlight-${index}`,
-      text,
-    }));
   }
 
   get skills(): RenderedSkill[] {
@@ -152,6 +138,7 @@ export default class CaseManagementResume extends LightningElement {
       companyHref: e.companyHref,
       hasCompanyLink: Boolean(e.companyHref),
       bullets: e.bullets.map((text, j) => ({ key: `${keyPrefix}-b${j}`, text })),
+      hasBullets: e.bullets.length > 0,
       engagements: [],
       hasEngagements: false,
     };
