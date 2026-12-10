@@ -361,15 +361,45 @@
   }
 
   .title-block {
-    margin-bottom: var(--space-xl);
+    margin-bottom: 0.3rem;
+  }
+
+  .subtitle {
+    margin-top: 0.15rem;
+  }
+
+  .title-rule {
+    margin-top: 0.3rem;
   }
 
   .block {
-    margin: var(--space-xl) 0;
+    margin: 0.32rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 0.22rem;
+  }
+
+  .prose,
+  .skills,
+  .bullets {
+    line-height: 1.28;
+  }
+
+  .skills {
+    gap: 0.1rem;
+  }
+
+  .bullets {
+    gap: 0.04rem;
   }
 
   .event {
-    margin: var(--space-lg) 0 var(--space-xl);
+    margin: 0.22rem 0 0.28rem;
+  }
+
+  .hairline {
+    margin: 0.12rem 0 0.18rem;
   }
 
   .bullets li,
@@ -389,7 +419,7 @@
   }
 
   .footer {
-    padding: var(--space-xl) 0 0;
-    margin-top: var(--space-2xl);
+    padding: 0.15rem 0 0;
+    margin-top: 0.3rem;
   }
 }

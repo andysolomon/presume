@@ -9,17 +9,10 @@ const STORAGE_KEY = 'resume-theme';
    stays limited to the employers and claims on this page. */
 
 const CASE_MANAGEMENT_SUBTITLE =
-  'Senior Salesforce Developer — case management, Experience Cloud, queue-based assignment, Flows, Apex, and test architecture';
+  'Senior Salesforce Developer, case management, Experience Cloud, queue-based assignment, Flows, Apex, and test architecture';
 
 const CASE_MANAGEMENT_SUMMARY =
-  'Senior Salesforce Developer with 15+ years of software development experience and 20+ full end-to-end Salesforce implementations for Fortune 500 companies and federal agencies, including the VA. Designed and delivered a Salesforce case management system for the VA Personnel Security & Investigations Program, with an Experience Cloud portal for 10,000+ applicants and queue-based sharing and case assignment for 500+ investigators. Built Lightning Web Components and Apex for Yoga Alliance\'s Experience Cloud member portal across credential applications, checkout, and billing. At VA VBA QMS, set criteria for choosing Flow or Apex and resolved automation conflicts with the Salesforce order of execution, alongside fflib, before-save Flows, and least-privilege test architecture. Deep Apex practice across trigger frameworks, sharing models, CRUD/FLS enforcement, and persona-based testing. Salesforce Platform Developer I. Holds an active national security clearance.';
-
-const CASE_MANAGEMENT_HIGHLIGHTS = [
-  'Designed and delivered a Salesforce case management system for VA PSIP: an Experience Cloud portal for 10,000+ applicants, queue-based sharing and case assignment for 500+ investigators, Apex-based SSO/JIT provisioning, and hardened document access with Security.stripInaccessible(), CRUD/FLS checks, and persona-based testing.',
-  'Built Lightning Web Components and Apex for Yoga Alliance\'s Experience Cloud member portal (YAPortal) across credential applications, checkout, and billing: 16 merged PRs, 8 new LWCs, 4 new Apex controllers, and 7 Apex test classes with about 94 test methods.',
-  'At VA VBA QMS, set criteria for choosing Flow or Apex, applied the Salesforce order of execution, modernized Workflow Rules to before-save Flows, refactored 15+ test classes to least-privilege persona-based testing, and implemented fflib Selector, Domain, and Service patterns.',
-  'Security-first Apex across sharing enforcement, least-privilege users, and persona-based tests. Salesforce Platform Developer I. Holds an active national security clearance.',
-];
+  'Andrew Solomon is a Senior Salesforce Developer with 15+ years of software development and 20+ full end-to-end Salesforce implementations for Fortune 500 companies and federal agencies, including the Department of Veterans Affairs. He designed and delivered a Salesforce case management system for the Personnel Security & Investigations Program, with an Experience Cloud portal for 10,000+ applicants and queue-based sharing and case assignment for 500+ investigators. He built Lightning Web Components and Apex for YAPortal, the Yoga Alliance Experience Cloud member portal, for credential applications, checkout, and billing. At VBA QMS he set criteria for choosing Flow or Apex, resolved automation conflicts with the Salesforce order of execution, and used fflib, before-save Flows, and least-privilege tests. His Apex work includes trigger frameworks, sharing models, CRUD and FLS enforcement, and persona-based testing. He holds Salesforce Platform Developer I and an active national security clearance.';
 
 type RenderedSkill = { key: string; label: string; value: string };
 
@@ -44,12 +37,12 @@ type RenderedEvent = {
   companyHref: string;
   hasCompanyLink: boolean;
   bullets: { key: string; text: string }[];
+  hasBullets: boolean;
   engagements: RenderedEngagement[];
   hasEngagements: boolean;
 };
 
 type RenderedFooter = { key: string; label: string; href: string };
-type RenderedHighlight = { key: string; text: string };
 
 type SourceEvent = (typeof caseManagementResumeData.experience)[number];
 
@@ -81,13 +74,6 @@ export default class CaseManagementResume extends LightningElement {
 
   get summary(): string {
     return CASE_MANAGEMENT_SUMMARY;
-  }
-
-  get highlights(): RenderedHighlight[] {
-    return CASE_MANAGEMENT_HIGHLIGHTS.map((text, index) => ({
-      key: `highlight-${index}`,
-      text,
-    }));
   }
 
   get skills(): RenderedSkill[] {
@@ -147,11 +133,12 @@ export default class CaseManagementResume extends LightningElement {
       key: keyPrefix,
       date: e.date,
       title: e.title,
-      companySeparator: ' — ',
+      companySeparator: ', ',
       company: e.company,
       companyHref: e.companyHref,
       hasCompanyLink: Boolean(e.companyHref),
       bullets: e.bullets.map((text, j) => ({ key: `${keyPrefix}-b${j}`, text })),
+      hasBullets: e.bullets.length > 0,
       engagements: [],
       hasEngagements: false,
     };
